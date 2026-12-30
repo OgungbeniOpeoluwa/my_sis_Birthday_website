@@ -84,6 +84,10 @@ All of us = photos/13.jpg
 // How many messages there will be in the end. Until then, samples fill the gap.
 window.TOTAL = 30;
 
+// Whose letter comes first, and whose comes last.
+window.FIRST = "Naffy";
+window.LAST = "Daddy";
+
 // Her husband's last message, shown after she blows out the candles.
 window.HUSBAND = { name: "Joshua", photo: "photos/9.jpg", text: String.raw`
 And if I had to choose all over again, I’d still choose you. I only wish I had met you sooner, so I could have loved you for longer—and even a lifetime with you won’t feel like enough. ❤️♾️
@@ -121,3 +125,7 @@ photos/18.jpg | Look at you now
 // 3. SONG: put the audio in this folder and write its name here, and it starts when she opens the envelope.
 //    Until that file is there, the official video plays on the page instead.
 window.SONG = { file: "Teni_ft_olamide_-_Zion.mp3", id: "w-Bbuvgeb20", title: "Zion by Teni and Olamide" };
+
+// 4. MEMORY LANE SONG: a different song that plays only on memory lane.
+//    Until this file is in the folder, the song above simply keeps playing.
+window.LANE_SONG = { file: "lane.mp3" };
