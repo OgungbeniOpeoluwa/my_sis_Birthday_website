@@ -503,12 +503,21 @@ const blow=()=>{if(done)return;done=true;stop();songOff();vol(on?1:0);$("fin").c
  $("fh").textContent="Happy 30th birthday";$("fp").textContent="May it come true, and may all of us be there to see it.";$("mic").hidden=true;$("tap").textContent="Light them again";if((self.HUSBAND||{}).text){$("ht").textContent=self.HUSBAND.text.trim();$("hn").textContent=self.HUSBAND.name;if(self.HUSBAND.photo){$("hp").src=self.HUSBAND.photo;$("hp").hidden=false}$("hus").hidden=$("hb").hidden=false}if($("cls").hidden){$("hus").after($("cls"));$("wish").hidden=true;$("cls").hidden=false}birthday()};
 $("tap").onclick=()=>{if(!done)return blow();done=false;$("fin").classList.remove("out");$("fa").dataset.s="";$("fh").textContent="Now make a wish";$("fp").textContent="Hold it in your heart. Then bring your phone close and really blow.";$("mic").hidden=false;$("tap").textContent="Just put them out"};
 $("ck").onclick=()=>{if(!done)blow()};
-$("mic").onclick=async()=>{const m=$("mic");m.disabled=true;songOff();let st;
- try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){m.disabled=false;$("fp").textContent="The microphone isn't available here, so touch the cake to put them out.";resume();return}
+$("mic").onclick=async()=>{const m=$("mic");if(m.disabled)return;m.disabled=true;songOff();let st;const md=navigator.mediaDevices;
+ const a=ac||new(self.AudioContext||self.webkitAudioContext)();a.resume();
+ try{try{st=await md.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}})}catch(e){if(e.name==="NotAllowedError")throw e;st=await md.getUserMedia({audio:true})}}
+ catch(e){m.disabled=false;$("fp").textContent="Your phone didn't let me use the microphone. Touch the cake to put them out.";resume();return}
  if(done){st.getTracks().forEach(t=>t.stop());m.disabled=false;return}
- vol(0);m.textContent="Listening. Blow now";const a=ac||new(self.AudioContext||self.webkitAudioContext)(),n=a.createAnalyser();n.fftSize=1024;const src=a.createMediaStreamSource(st);src.connect(n);const b=new Float32Array(1024);let hit=0,t0=Date.now(),id;
- stop=()=>{clearInterval(id);src.disconnect();st.getTracks().forEach(t=>t.stop());m.disabled=false;m.textContent="Blow with my real breath";stop=()=>{}};
- id=setInterval(()=>{n.getFloatTimeDomainData(b);let s=0;for(const v of b)s+=v*v;hit=Math.sqrt(s/1024)>.09?hit+1:Math.max(0,hit-1);if(hit>5)blow();else if(Date.now()-t0>15000){stop();vol(on?1:0);$("fp").textContent="I couldn't hear you. Come closer and try again, or touch the cake.";resume()}},50)};
+ try{await a.resume()}catch(e){}
+ vol(0);m.textContent="Listening. Blow now";$("fp").textContent="Bring the phone close to your mouth and blow.";
+ const n=a.createAnalyser();n.fftSize=2048;const src=a.createMediaStreamSource(st);src.connect(n);const b=new Float32Array(2048);let hit=0,room=null,t0=Date.now(),id;
+ stop=()=>{clearInterval(id);src.disconnect();st.getTracks().forEach(t=>t.stop());$("fm").style.cssText="";m.disabled=false;m.textContent="Blow with my real breath";stop=()=>{}};
+ // learn how quiet the room is, then listen for a rush of air well above it
+ id=setInterval(()=>{if(a.state!=="running")a.resume();n.getFloatTimeDomainData(b);let q=0;for(const v of b)q+=v*v;const l=Math.sqrt(q/2048),T=Date.now()-t0;
+  if(T<350){room=room===null?l:Math.min(room,l);return}
+  const need=Math.min(.06,Math.max(.012,room*2.6)),p=l/need;if(p<.8)room=room*.97+l*.03;
+  hit=p>1?hit+1:Math.max(0,hit-.5);$("fm").style.cssText=`transform-origin:260px 14px;transition:none;opacity:${Math.max(.25,1-hit*.12)};transform:scale(${1-Math.min(.35,p*.12)}) rotate(${Math.min(14,p*5)*(Math.random()-.3)}deg)`;
+  if(hit>=6)blow();else if(T>12000){stop();vol(on?1:0);$("fp").textContent="I couldn't hear that one. Try again a bit closer, or touch the cake.";resume()}},50)};
 
 }
 </script>
