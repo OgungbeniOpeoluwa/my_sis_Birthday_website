@@ -41,7 +41,7 @@ button{font:800 17px/1.2 Mulish,system-ui,sans-serif;cursor:pointer}
 #gate{position:fixed;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;gap:34px;text-align:center;padding:20px;background:radial-gradient(circle at 50% 45%,#7440bd,#2e1259 55%,#160829);transition:opacity 1.1s 1.5s,visibility 0s 2.6s}
 #gate.go{opacity:0;visibility:hidden}
 #gate h2{font:400 clamp(54px,12vw,92px)/1 "Great Vibes",cursive}
-#gate p{font-weight:600}
+#gate p{font-weight:600}#gate #gl{font:400 clamp(20px,4.6vw,26px)/1.3 "Yeseva One",Georgia,serif;color:#ffe9b8;margin-top:-16px;max-width:20em;text-wrap:balance}
 #env{position:relative;width:min(84vw,430px);aspect-ratio:3/2;border:0;padding:0;background:none;perspective:1000px;animation:hov 3.5s ease-in-out infinite alternate}
 @keyframes hov{to{transform:translateY(-12px)}}
 #env span{position:absolute;inset:0;border-radius:10px}
@@ -58,6 +58,7 @@ button{font:800 17px/1.2 Mulish,system-ui,sans-serif;cursor:pointer}
 </style>
 <div id="gate">
   <h2>Blaq Anne</h2>
+  <p id="gl">Some people who love you left something here.</p>
   <button id="env" aria-label="Open your birthday envelope"><span class="bk"></span><span class="fl"></span><span class="cd">for you</span><span class="l"></span><span class="r"></span><span class="f"></span><span class="sl">30</span></button>
   <p>Turn your sound up, then break the seal</p>
 </div>
@@ -236,10 +237,32 @@ dialog::backdrop{background:#0d0319cc}
     <div class="row"><button id="gu">Tell me who</button><button class="b" id="dx" hidden>Open the next letter</button></div></article>
   <div><div id="ls"></div></div>
   <div id="end" hidden><div class="an" data-s="" id="ra"></div><h2 id="eh"></h2><p id="ep"></p><p id="roll"></p>
-    <div class="bt"><button class="b" id="go">Now go and make a wish</button><button class="b o" id="re">Play again</button></div></div>
+    <div class="bt"><button class="b" id="go">Something we want you to know</button><button class="b o" id="re">Play again</button></div></div>
   </div>
   <svg id="us" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1200 230" role="img" aria-label="The silhouettes of family and friends standing together, looking up at the lanterns"></svg>
   <p class="usx">All of us, standing here with you</p>
+</section>
+
+<style>
+#cls{min-height:100vh;min-height:100svh;text-align:center;overflow:hidden;padding-top:70px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#cls .an{flex:none;width:min(66vw,300px);min-height:0;height:min(56vw,250px);margin-bottom:22px}
+#cls p{font-size:19px;max-width:34ch;margin:14px auto 0;text-shadow:0 0 14px #160829,0 0 4px #160829}
+#cls .gl{margin-bottom:30px!important;font:400 clamp(36px,8vw,60px)/1.14 "Great Vibes",cursive;color:#ffe9b8;text-shadow:0 0 22px #f3a6ec,0 0 5px #160829;max-width:16ch;margin-top:26px}
+#cls p{text-wrap:balance}
+#many{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#many svg{position:absolute;overflow:visible;opacity:0;transition:opacity 1.6s var(--w)}
+#cls.see #many svg{opacity:var(--o)}
+#cls>h2,#cls>p,#cls>button{opacity:0;transform:translateY(16px);transition:opacity 1.4s var(--w,0s),transform 1.4s var(--w,0s)}
+#cls.see>*{opacity:1;transform:none}
+</style>
+<section id="cls" hidden>
+  <div id="many" aria-hidden="true"></div>
+  <div class="an" data-s="heart"></div>
+  <h2 style="--w:.3s">And these are only a few</h2>
+  <p style="--w:1.4s">We could only reach a few people today. If we had asked everybody who loves you, thirty would never have been enough. We would still be lighting lanterns tomorrow morning.</p>
+  <p style="--w:4s">So look at this sky. Every light is somebody you have loved, helped, prayed for or made to laugh.</p>
+  <p class="gl" style="--w:6.2s">You are loved, Anne. More than we could ever count.</p>
+  <button class="b" id="wish" style="--w:7.6s">Now make a wish</button>
 </section>
 
 <style>
@@ -285,7 +308,7 @@ footer{background:#12061f;text-align:center;padding:26px 20px;color:var(--lilac)
 #hn{font:400 clamp(44px,8vw,68px)/1.1 "Great Vibes",cursive;color:var(--orchid)}
 </style>
 <section id="hus" hidden><h2>One more thing, from your husband</h2><img id="hp" alt="Blaq Anne and Joshua" hidden><p id="ht"></p><p id="hn"></p></section>
-<footer>Made with love, only for Blaq Anne. 30 December 2026</footer>
+<footer>Made with love, only for Blaq Anne</footer>
 </main>
 
 <script src="content.js"></script>
@@ -427,7 +450,7 @@ const LN=[...document.querySelectorAll(".ln")];let now=0;
 const count=()=>Object.keys(G).length,right=()=>Object.values(G).filter(v=>v===1).length;
 const draw=()=>{LN.forEach((l,i)=>{const g=G[i];l.classList.toggle("lit",g!=null);l.classList.toggle("ok",g===1);l.classList.toggle("cur",i===now);l.lastChild.textContent=g!=null?Q[i].name:"";l.setAttribute("aria-label",`Lantern ${i+1}${g!=null?", from "+Q[i].name:""}`)});
  const n=count(),k=right(),all=n===M;$("s1").textContent=`${n} of ${M} letters opened`;$("s2").textContent=n?`${k} guessed right`:"";
- $("dx").textContent=all?"See your result":"Open the next letter";$("end").hidden=!all;$("ra").dataset.s=all?"thirty":"";
+ $("dx").textContent=all?"See your result":"Open the next letter";$("end").hidden=$("cls").hidden=!all;$("ra").dataset.s=all?"thirty":"";
  if(all){$("eh").textContent=`${M} letters, and you knew ${k} of them`;const p=k/M;$("ep").textContent=(p>=.8?"You know your people by heart, just the way we know you.":p>=.5?"You know us so well. The rest just love you a little quietly.":"See how many people love you more than you knew.")+" All of this love came from:";$("roll").textContent=NAMES.join(", ")}};
 const low=n=>n==="All of us"?"all of us":n==="Your favorite sister"?"your favorite sister":n;
 const signed=()=>{const q=Q[now];$("wq").hidden=$("gu").hidden=true;$("cl").replaceChildren();$("dx").hidden=false;$("sg").textContent=q.name;$("sg").hidden=false;$("note").classList.toggle("won",G[now]===1);$("rs").textContent=(G[now]===1?"Yes! It was ":"It was ")+low(q.name)+".";if(FACE[q.name]){$("fc").src=FACE[q.name];$("fc").alt="A photo with "+q.name;$("fc").hidden=false}if(q.voice){$("vo").src=q.voice;$("vo").hidden=false}};
@@ -448,7 +471,8 @@ $("gu").onclick=()=>end(false);
 $("dx").onclick=()=>{let i=-1;for(let k=1;k<=M;k++){const j=(now+k)%M;if(G[j]==null){i=j;break}}if(i<0)$("end").scrollIntoView({behavior:still?"auto":"smooth"});else ask(i,1)};
 $("ls").onclick=e=>{const b=e.target.closest(".ln");if(b)ask(+b.dataset.i,1)};
 $("vo").onplay=()=>{vol(0);if(playing)ytc("pauseVideo")};$("vo").onpause=()=>{vol(on?1:0);if(playing&&on)ytc("playVideo")};
-$("go").onclick=()=>$("fin").scrollIntoView({behavior:still?"auto":"smooth"});
+$("go").onclick=()=>$("cls").scrollIntoView({behavior:still?"auto":"smooth"});
+$("wish").onclick=()=>$("fin").scrollIntoView({behavior:still?"auto":"smooth"});
 $("re").onclick=()=>{G={};ask(0);$("lan").scrollIntoView()};
 const openL=()=>{$("pre").hidden=true;$("game").hidden=false};
 const letters=()=>{if($("pre").classList.contains("on"))return;$("pre").classList.add("see","on");chime([67,72,76,79,84]);$("sky2").textContent="Look up. Every letter is a light.";
@@ -462,6 +486,10 @@ ask(Math.max(0,Q.findIndex((_,i)=>G[i]==null)));
 const hair=["M-26-6a26 26 0 1 1 52 0q0 14-8 20h-36q-8-6-8-20Z","M-36-10a36 36 0 1 1 72 0q0 26-36 28-36-2-36-28Z","M-25-8q0-22 25-22t25 22v62h-50Z","M-24-4q-20-34 14-40 10-14 26 0 28 2 10 38-4 16-25 18-21-2-25-16Z","M-23-2q0-22 14-25-8-24 9-24t9 24q14 3 14 25 0 20-23 20t-23-20Z","M-24-6l3-26q21-10 42 0l3 26q0 22-24 24-24-2-24-24Z"];
 $("us").innerHTML=[[14,92,"#3a1a6b",.92,30],[13,132,"#12061f",1.25,-20]].map(([n,y,f,s,o],r)=>`<g fill="${f}">${Array.from({length:n},(_,i)=>{const k=(i*5+r*2)%6,h=((i*37+r*11)%5)*9-18,z=s*(i%6===4?.78:1);return`<g transform="translate(${o+i*(r?104:90)} ${y+h+(i%6===4?26:0)}) scale(${z})"><path d="${hair[k]}"/><path d="M-10 10h20v16h-20ZM-48 190V60q0-34 34-38h28q34 4 34 38v130Z"/></g>`}).join("")}</g>`).join("");
 
+/* ---------- closing: a sky with more than thirty lights ---------- */
+$("many").innerHTML=Array.from({length:84},(_,i)=>{const k=i*i*7+i*29,big=i%7===0,x=(i*61.8)%100,y=(k*13+i*37)%97,mid=x>14&&x<84&&y>24;return`<svg class="lit" viewBox="0 0 60 80" style="left:${x.toFixed(1)}%;top:${y}%;width:${big&&!mid?26:10+i%5*2}px;--w:${(i*.11).toFixed(2)}s;--o:${mid?.28:.85}">${lan}</svg>`}).join("");
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){$("cls").classList.add("see");o.disconnect()}},{threshold:.3}).observe($("cls"));
+
 /* ---------- cake ---------- */
 $("hb").onclick=()=>$("hus").scrollIntoView({behavior:still?"auto":"smooth"});
 const N3="M200 40q22-20 40-2 13 20-16 30 36 6 20 31-20 17-46-1";
@@ -472,7 +500,7 @@ $("up").innerHTML=Array.from({length:16},(_,i)=>`<svg class="lit" viewBox="0 0 6
 let done=false,stop=()=>{};
 const blow=()=>{if(done)return;done=true;stop();songOff();vol(on?1:0);$("fin").classList.add("out");$("fa").dataset.s="anne";
  const r=$("ck").getBoundingClientRect();hold=performance.now()+800;burst(r.left+r.width/2,Math.min(H*.9,r.top+20),Math.min(W,H)/22);
- $("fh").textContent="Happy 30th birthday";$("fp").textContent="May it come true, and may all of us be there to see it.";$("mic").hidden=true;$("tap").textContent="Light them again";if((self.HUSBAND||{}).text){$("ht").textContent=self.HUSBAND.text.trim();$("hn").textContent=self.HUSBAND.name;if(self.HUSBAND.photo){$("hp").src=self.HUSBAND.photo;$("hp").hidden=false}$("hus").hidden=$("hb").hidden=false}birthday()};
+ $("fh").textContent="Happy 30th birthday";$("fp").textContent="May it come true, and may all of us be there to see it.";$("mic").hidden=true;$("tap").textContent="Light them again";if((self.HUSBAND||{}).text){$("ht").textContent=self.HUSBAND.text.trim();$("hn").textContent=self.HUSBAND.name;if(self.HUSBAND.photo){$("hp").src=self.HUSBAND.photo;$("hp").hidden=false}$("hus").hidden=$("hb").hidden=false}if($("cls").hidden){$("hus").after($("cls"));$("wish").hidden=true;$("cls").hidden=false}birthday()};
 $("tap").onclick=()=>{if(!done)return blow();done=false;$("fin").classList.remove("out");$("fa").dataset.s="";$("fh").textContent="Now make a wish";$("fp").textContent="Hold it in your heart. Then bring your phone close and really blow.";$("mic").hidden=false;$("tap").textContent="Just put them out"};
 $("ck").onclick=()=>{if(!done)blow()};
 $("mic").onclick=async()=>{const m=$("mic");m.disabled=true;songOff();let st;

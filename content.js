@@ -51,7 +51,7 @@ All of us: You take care of people like it is the most natural thing in the worl
 
 All of us: We prayed for good people in our lives, *and God gave us you.*
 
-All of us: No matter how old you get, *you will always be our Ope.*
+All of us: No matter how old you get, *you will always be our Anne.*
 
 All of us: You have a good heart, *and you never let the world change it.*
 
