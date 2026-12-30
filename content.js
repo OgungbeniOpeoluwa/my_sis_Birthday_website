@@ -78,6 +78,7 @@ Hubby = photos/7.jpg
 Sister-mi Funbi = photos/19.jpg
 Daddy = photos/1-clean.jpg
 Brother = photos/14.jpg
+Your favorite sister = photos/20.jpg
 All of us = photos/13.jpg
 `;
 
@@ -104,13 +105,24 @@ photos/3.jpg | Held close
 photos/4.jpg | Already a big sister
 photos/13.jpg | Our brother's naming day
 photos/14.jpg | And then we were three
+# The throwback years | Selfies, filters and plenty of wahala.
+photos/23.jpg | You and our little brother
+photos/24.jpg | Selfie queen, even then
+photos/25.jpg | The three of us, posing
+photos/26.jpg | Who e epp!
+photos/27.jpg | No filter was safe
+photos/28.jpg | That face. Always that face.
+photos/29.jpg | The original Blaq Anne
 # And then came Joshua | Somebody finally saw what we have always seen in you.
 photos/15.jpg | The day our families became one
 photos/5.jpg | Dancing into his life
 photos/6.jpg | That look says everything
 photos/7.jpg | The smile he gives you
 photos/8.jpg | Pretty in pink
-# Then you said yes, in purple | Of course it was purple.
+# First you said yes in white | And we were right there beside you.
+photos/20.jpg | Still you and me
+photos/22.jpg | The three of us, all grown up
+# Then you said it again, in purple | Of course it was purple.
 photos/9.jpg | Hand in hand, for life
 photos/10.jpg | The happiest dance
 # And every day since | Still choosing each other.
@@ -120,6 +132,7 @@ photos/12.jpg | Home is wherever you both are
 photos/16.jpg | Your day, with your people
 photos/17.jpg | He was so proud. So were we.
 photos/18.jpg | Look at you now
+photos/21.jpg | Never lose this smile
 `;
 
 // 3. SONG: put the audio in this folder and write its name here, and it starts when she opens the envelope.
