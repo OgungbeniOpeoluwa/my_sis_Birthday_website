@@ -302,6 +302,7 @@ if(noP)for(let i=1;i<7;i++)PIC.push({text:"Photo "+i});
 const $=i=>document.getElementById(i),root=document.documentElement,R=Math.random;
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 if(noM||noP){$("demo").hidden=false;$("demo").textContent=`Preview: ${noM?REAL+" of "+TOTAL+" messages in":"messages in"}, ${noP?"no photos yet":"photos in"}. Don't send yet.`}
+if("scrollRestoration" in history)history.scrollRestoration="manual";
 root.classList.add("shut");scrollTo(0,0);
 
 /* ---------- petals of light ---------- */
@@ -420,8 +421,7 @@ const Q=mix(MSG,rnd);
   Q.push(take(top!==last&&n[top]*2>pool.length?top:(ok.length?ok:pool)[rnd()*(ok.length||pool.length)|0].name))}
  if(z)Q.push(z)}
 const M=Q.length,NAMES=[...new Set(Q.map(q=>q.name))];
-let h0=0;for(const ch of JSON.stringify(MSG))h0=(h0*31+ch.charCodeAt(0))|0;
-const KEY="anne30b-"+h0;let G={};try{G=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let G={};
 $("ls").innerHTML=Q.map((_,i)=>`<button class="ln" data-i="${i}"><svg viewBox="0 0 60 80" aria-hidden="true">${lan}</svg><span class="nm"></span></button>`).join("");
 const LN=[...document.querySelectorAll(".ln")];let now=0;
 const count=()=>Object.keys(G).length,right=()=>Object.values(G).filter(v=>v===1).length;
@@ -443,13 +443,13 @@ const ask=(i,move)=>{now=i;const q=Q[i];$("vo").pause();$("vo").hidden=true;$("v
  $("big").innerHTML=lan;$("note").classList.remove("won");tell(q,G[i]!=null);$("fc").hidden=true;$("wq").textContent=["Whose heart is this?","Who loves you like this?","Who does this sound like?","Who said this about you?"][i%4];if(G[i]!=null)signed();draw();
  if(move){const n=$("note");n.classList.remove("in");void n.offsetWidth;n.classList.add("in");n.scrollIntoView({behavior:still?"auto":"smooth",block:"start"})}};
 const chime=a=>{if(ac&&on){const t=ac.currentTime+.02;a.forEach((m,j)=>note(m,t+j*.12,.13,1.8))}};
-const end=ok=>{G[now]=ok?1:0;try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}draw();signed();$("dx").focus({preventScroll:true});setTimeout(()=>$("dx").scrollIntoView({behavior:still?"auto":"smooth",block:"nearest"}),900);if(ok){chime([72,76,79,84]);hold=performance.now()+350;burst(W/2,H/2,Math.min(W,H)/28)}else chime([67,64])};
+const end=ok=>{G[now]=ok?1:0;draw();signed();$("dx").focus({preventScroll:true});setTimeout(()=>$("dx").scrollIntoView({behavior:still?"auto":"smooth",block:"nearest"}),900);if(ok){chime([72,76,79,84]);hold=performance.now()+350;burst(W/2,H/2,Math.min(W,H)/28)}else chime([67,64])};
 $("gu").onclick=()=>end(false);
 $("dx").onclick=()=>{let i=-1;for(let k=1;k<=M;k++){const j=(now+k)%M;if(G[j]==null){i=j;break}}if(i<0)$("end").scrollIntoView({behavior:still?"auto":"smooth"});else ask(i,1)};
 $("ls").onclick=e=>{const b=e.target.closest(".ln");if(b)ask(+b.dataset.i,1)};
 $("vo").onplay=()=>{vol(0);if(playing)ytc("pauseVideo")};$("vo").onpause=()=>{vol(on?1:0);if(playing&&on)ytc("playVideo")};
 $("go").onclick=()=>$("fin").scrollIntoView({behavior:still?"auto":"smooth"});
-$("re").onclick=()=>{G={};try{localStorage.removeItem(KEY)}catch(e){}ask(0);$("lan").scrollIntoView()};
+$("re").onclick=()=>{G={};ask(0);$("lan").scrollIntoView()};
 const openL=()=>{$("pre").hidden=true;$("game").hidden=false};
 const letters=()=>{if($("pre").classList.contains("on"))return;$("pre").classList.add("see","on");chime([67,72,76,79,84]);$("sky2").textContent="Look up. Every letter is a light.";
  $("fly").innerHTML=Array.from({length:18},(_,i)=>`<svg class="lit" viewBox="0 0 60 80" style="width:${26+i*13%26}px;--w:${.5+i*.07}s;--x:${(i*61%100-50)*Math.min(W,1000)/110}px">${lan}</svg>`).join("");
@@ -457,7 +457,6 @@ const letters=()=>{if($("pre").classList.contains("on"))return;$("pre").classLis
  setTimeout(()=>{openL();$("lan").scrollIntoView({behavior:"instant"});ask(now,1)},still?300:3600)};
 $("ltr").onclick=$("opn").onclick=letters;
 const seen=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){$("pre").classList.add("see");seen.disconnect()}},{threshold:.35});seen.observe($("pre"));
-if(count())openL();
 ask(Math.max(0,Q.findIndex((_,i)=>G[i]==null)));
 // everyone, from behind
 const hair=["M-26-6a26 26 0 1 1 52 0q0 14-8 20h-36q-8-6-8-20Z","M-36-10a36 36 0 1 1 72 0q0 26-36 28-36-2-36-28Z","M-25-8q0-22 25-22t25 22v62h-50Z","M-24-4q-20-34 14-40 10-14 26 0 28 2 10 38-4 16-25 18-21-2-25-16Z","M-23-2q0-22 14-25-8-24 9-24t9 24q14 3 14 25 0 20-23 20t-23-20Z","M-24-6l3-26q21-10 42 0l3 26q0 22-24 24-24-2-24-24Z"];
